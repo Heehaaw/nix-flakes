@@ -24,7 +24,7 @@ Windows artifacts remain metadata-only.
 
 ```nix
 {
-  inputs.betterbird.url = "github:Heehaaw/nix-flakes?dir=flakes/betterbird";
+  inputs.betterbird.url = "github:Heehaaw/nix-flakes?dir=betterbird";
 }
 ```
 
@@ -39,7 +39,7 @@ If you need the pinned metadata directly, use `betterbird.lib.metadata`.
 To output the tracked Betterbird versions:
 
 ```bash
-nix eval --json ./flakes/betterbird#lib.availableVersions
+nix eval --json ./betterbird#lib.availableVersions
 ```
 
 ## Refreshing Metadata

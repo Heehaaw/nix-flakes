@@ -24,15 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: cachix/install-nix-action@v31
-      - run: bash ./flakes/${{ matrix.flake }}/update.sh
-      - run: nix flake show ./flakes/${{ matrix.flake }}
-      - run: nix eval ./flakes/${{ matrix.flake }}#lib.metadata.version
+      - run: bash ./${{ matrix.flake }}/update.sh
+      - run: nix flake show ./${{ matrix.flake }}
+      - run: nix eval ./${{ matrix.flake }}#lib.metadata.version
       - name: Commit metadata update
         env:
           FLAKE: ${{ matrix.flake }}
           NAME: ${{ matrix.name }}
         run: | # language=bash
-          metadata="flakes/${FLAKE}/metadata.json"
+          metadata="${FLAKE}/metadata.json"
 
           if git diff --quiet -- "$metadata"; then
             echo "No changes"

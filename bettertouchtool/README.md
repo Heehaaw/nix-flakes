@@ -16,7 +16,7 @@ BetterTouchTool is paid software (`lib.licenses.unfree`). The flake allows that 
 ```nix
 {
   inputs.bettertouchtool = {
-    url = "github:Heehaaw/nix-flakes?dir=flakes/bettertouchtool";
+    url = "github:Heehaaw/nix-flakes?dir=bettertouchtool";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 }
