@@ -1,4 +1,4 @@
-name: Update Betterbird
+name: Update flakes
 
 on:
   workflow_dispatch:
@@ -11,22 +11,38 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # Each job pushes to main; run them one at a time so pushes don't race.
+      max-parallel: 1
+      matrix:
+        include:
+          - flake: betterbird
+            name: Betterbird
+          - flake: bettertouchtool
+            name: BetterTouchTool
     steps:
       - uses: actions/checkout@v6
       - uses: cachix/install-nix-action@v31
-      - run: bash ./update.sh
-      - run: nix flake show
-      - run: nix eval .#lib.metadata.version
+      - run: bash ./flakes/${{ matrix.flake }}/update.sh
+      - run: nix flake show ./flakes/${{ matrix.flake }}
+      - run: nix eval ./flakes/${{ matrix.flake }}#lib.metadata.version
       - name: Commit metadata update
+        env:
+          FLAKE: ${{ matrix.flake }}
+          NAME: ${{ matrix.name }}
         run: | # language=bash
-          if git diff --quiet; then
+          metadata="flakes/${FLAKE}/metadata.json"
+
+          if git diff --quiet -- "$metadata"; then
             echo "No changes"
             exit 0
           fi
 
-          version=$(jq -r .version metadata.json)
+          version=$(jq -r .version "$metadata")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metadata.json
-          git commit -m "Update Betterbird to ${version}"
+          git add "$metadata"
+          git commit -m "Update ${NAME} to ${version}"
+          git pull --rebase
           git push
