@@ -1,6 +1,7 @@
 {
-  "version": "153.8.0esr-bb14",
+  "version": "153.9.0esr-bb15",
   "available_versions": [
+    "153.9.0esr-bb15",
     "153.8.0esr-bb14",
     "153.7.0esr-bb13",
     "153.6.0esr-bb12",
@@ -36,44 +37,44 @@
     "140.1.0esr-bb7",
     "140.0.1esr-bb6"
   ],
-  "updated_at": "2026-11-22T12:39:59Z",
+  "updated_at": "2026-12-09T17:59:26Z",
   "linux": {
     "x86_64": {
       "os": "linux",
-      "file_name": "betterbird-153.8.0esr-bb14.en-US.linux-x86_64.tar.xz",
+      "file_name": "betterbird-153.9.0esr-bb15.en-US.linux-x86_64.tar.xz",
       "artifact": "linux-x86_64.tar.xz",
-      "hash": "sha256-mJVp7tUip2eSoYFoHIyqqs7hhVmbD1uMT/Wk/p2SEpI="
+      "hash": "sha256-4ApGMELKvFsSlmlTkwKqX/ohtNEXBdNwnolZzXAPGW4="
     }
   },
   "windows": {
     "x86_64": {
       "installer": {
         "os": "win",
-        "file_name": "betterbird-153.8.0esr-bb14.en-US.win64.installer.exe",
+        "file_name": "betterbird-153.9.0esr-bb15.en-US.win64.installer.exe",
         "artifact": "win64.installer.exe",
-        "hash": "sha256-g3HL4QQRBWbqxj9k1ac3g5+r2/CWDNzw+5grEYDvan8="
+        "hash": "sha256-cIfCmcM0kgBopBdWwic1irwKNkslQd7UTvQ1JQaSOIY="
       },
       "portable": {
         "os": "win",
         "portable": true,
-        "file_name": "BetterbirdPortable-153.8.0esr-bb14.en-US.win64.zip",
+        "file_name": "BetterbirdPortable-153.9.0esr-bb15.en-US.win64.zip",
         "artifact": "win64.zip",
-        "hash": "sha256-aq57vv/ASrhvWta3sZ96o0pHmHv3r7XofXOM1mU8yUw="
+        "hash": "sha256-AlTAVvl/Om7CRL3HhZKHlH/Trn4AlnUNy3RluAeOV4M="
       }
     }
   },
   "darwin": {
     "aarch64": {
       "os": "mac-arm64",
-      "file_name": "betterbird-153.8.0esr-bb14.en-US.mac-arm64.dmg",
+      "file_name": "betterbird-153.9.0esr-bb15.en-US.mac-arm64.dmg",
       "artifact": "mac-arm64.dmg",
-      "hash": "sha256-Ff2yKHAWJgK6TOeSon/hACEW4zqfGyZnnvWd2HX546o="
+      "hash": "sha256-m2MCurvdCYgUX6Pp0JnRFJqrfp4SrVfrzXJcpMmtWg8="
     },
     "x86_64": {
       "os": "mac",
-      "file_name": "betterbird-153.8.0esr-bb14.en-US.mac.dmg",
+      "file_name": "betterbird-153.9.0esr-bb15.en-US.mac.dmg",
       "artifact": "mac.dmg",
-      "hash": "sha256-v78ngY/lWnSoiJE1Z40ExRKc6hwGCAsSJ1f5WhantZI="
+      "hash": "sha256-PGlAuUGfKQQznAdoQjwE3Uv4noco6Tq2m3iioIzHB3o="
     }
   }
 }
