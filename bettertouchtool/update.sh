@@ -21,8 +21,12 @@ extract() {
 version="$(extract 'sparkle:shortVersionString="([^"]+)"')"
 build="$(extract 'sparkle:version="([^"]+)"')"
 minimum_system_version="$(extract '<sparkle:minimumSystemVersion>([^<]+)</sparkle:minimumSystemVersion>')"
+# The zip's build suffix can differ from sparkle:version (6.1230 shipped as -2026120904 with
+# sparkle:version 2026120903), so take the file name from the enclosure instead of building it.
+enclosure_url="$(extract 'url="([^"]+\.zip)"')"
+file_name="${enclosure_url##*/}"
 
-if [ -z "$version" ] || [ -z "$build" ]; then
+if [ -z "$version" ] || [ -z "$build" ] || [ -z "$file_name" ]; then
   echo "Unable to determine the BetterTouchTool version from the appcast" >&2
   exit 1
 fi
@@ -38,7 +42,7 @@ fi
 # Hash the folivora.ai URL that package.nix fetches first.
 hash="$(
   nix store prefetch-file --json --hash-type sha256 \
-    "https://folivora.ai/releases/btt${version}-${build}.zip" \
+    "https://folivora.ai/releases/${file_name}" \
     | jq -r .hash
 )"
 
@@ -47,12 +51,14 @@ updated_at="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 jq -n \
   --arg version "$version" \
   --arg build "$build" \
+  --arg file_name "$file_name" \
   --arg hash "$hash" \
   --arg minimum_system_version "$minimum_system_version" \
   --arg updated_at "$updated_at" \
   '{
     version: $version,
     build: $build,
+    file_name: $file_name,
     hash: $hash,
     minimum_system_version: $minimum_system_version,
     updated_at: $updated_at

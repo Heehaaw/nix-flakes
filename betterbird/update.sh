@@ -92,8 +92,10 @@ if [ -z "$linux_hex" ] \
   || [ -z "$windows_portable_hex" ] \
   || [ -z "$darwin_arm_hex" ] \
   || [ -z "$darwin_x86_hex" ]; then
-  echo "Unable to find all expected checksum entries for Betterbird $current_version" >&2
-  exit 1
+  # A new release is announced before every platform's checksum is published. Skip without
+  # failing the scheduled job; the next run picks the release up once it is complete.
+  echo "::warning::Betterbird $current_version checksums are incomplete upstream; skipping this run" >&2
+  exit 0
 fi
 
 linux_hash="$(to_sri "$linux_hex")"

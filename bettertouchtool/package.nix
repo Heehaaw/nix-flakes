@@ -9,7 +9,8 @@
 let
   pname = "bettertouchtool";
   version = metadata.version;
-  fileName = "btt${version}-${metadata.build}.zip";
+  # Older metadata has no file_name; those releases followed the version-build pattern.
+  fileName = metadata.file_name or "btt${version}-${metadata.build}.zip";
 in
 stdenvNoCC.mkDerivation {
   inherit pname version;
